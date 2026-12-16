@@ -143,6 +143,17 @@ Stack.contentType('blog')
 
 In order to learn more about advance queries please refer the API documentation, [here](https://contentstack.github.io/datasync-filesystem-sdk/).
   
+## Limits
+
+This SDK is meant for small stacks. It is not supported for large stacks.
+
+- Every query loads the whole content file for the content type and locale, filters it in memory, sorts it, and
+  only then applies `skip` and `limit`. The cost of a query grows with the size of the file, not with the size of
+  the result.
+- A file close to 512 MB (the largest string Node can hold) cannot be read.
+
+For a large stack use the MongoDB SDK (`@contentstack/datasync-mongodb-sdk`) with the MongoDB content store.
+
 ## Further Reading
 - [Getting started with Contentstack DataSync](https://www.contentstack.com/docs/developers/develop-apps-with-datasync/get-started-with-contentstack-datasync) 
 - [Contentstack DataSync](https://www.contentstack.com/docs/developers/develop-apps-with-datasync/configuration-files-for-contentstack-datasync) doc lists the configuration for different modules
